@@ -20,6 +20,53 @@
         revealEls.forEach((el) => el.classList.add("is-visible"));
     }
 
+    /* ---------- Wedding countdown / "married since" ---------- */
+    (function initCountdown() {
+        const section = document.querySelector(".countdown-section");
+        const elDays = document.getElementById("cd-days");
+        const elHours = document.getElementById("cd-hours");
+        const elMinutes = document.getElementById("cd-minutes");
+        const elSeconds = document.getElementById("cd-seconds");
+        const elLabel = document.getElementById("countdown-label");
+        const elSublabel = document.getElementById("countdown-sublabel");
+        if (!section || !elDays || !elHours || !elMinutes || !elSeconds) return;
+
+        // Ceremony start: 25 June 2026, 14:00 Addis Ababa time (UTC+3).
+        const target = new Date("2026-06-25T14:00:00+03:00");
+        const pad = (n) => String(n).padStart(2, "0");
+
+        function tick() {
+            const now = new Date();
+            const married = now >= target;
+            let ms = Math.abs(target - now);
+
+            const days = Math.floor(ms / 86400000);
+            ms -= days * 86400000;
+            const hours = Math.floor(ms / 3600000);
+            ms -= hours * 3600000;
+            const minutes = Math.floor(ms / 60000);
+            ms -= minutes * 60000;
+            const seconds = Math.floor(ms / 1000);
+
+            elDays.textContent = String(days);
+            elHours.textContent = pad(hours);
+            elMinutes.textContent = pad(minutes);
+            elSeconds.textContent = pad(seconds);
+
+            if (married && !section.classList.contains("is-married")) {
+                section.classList.add("is-married");
+                if (elLabel) elLabel.textContent = "Married Since";
+                if (elSublabel) {
+                    elSublabel.textContent =
+                        "Solomon & Selam · united 25 June 2026, Addis Ababa";
+                }
+            }
+        }
+
+        tick();
+        setInterval(tick, 1000);
+    })();
+
     /* ---------- RSVP form ---------- */
     const form = document.getElementById("rsvp-form");
     if (!form) return;

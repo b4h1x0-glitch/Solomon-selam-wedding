@@ -205,6 +205,86 @@ body {
     transform: scale(1.04);
 }
 
+/* --- COUNTDOWN BAND --- */
+.countdown-section {
+    text-align: center;
+    padding: 4.5rem 4%;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(229, 192, 107, 0.08), transparent 60%),
+        var(--bg-elevated);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.countdown-label {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    color: var(--text-primary);
+    margin-bottom: 2rem;
+}
+
+.countdown-timer {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.count-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 72px;
+    padding: 1rem 0.5rem;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+.count-value {
+    font-family: var(--font-serif);
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--accent-gold);
+    font-variant-numeric: tabular-nums;
+}
+
+.count-name {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 0.6rem;
+}
+
+.count-sep {
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 4vw, 2.4rem);
+    color: var(--accent-gold);
+    opacity: 0.5;
+    line-height: 1.4;
+    align-self: center;
+    margin-bottom: 1.2rem;
+}
+
+.countdown-sublabel {
+    display: block;
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+}
+
+.countdown-section.is-married .count-value {
+    color: var(--accent-emerald);
+}
+
+.countdown-section.is-married .count-sep {
+    color: var(--accent-emerald);
+}
+
 /* --- SECTION 2: ASYMMETRIC BENTO GRID --- */
 .gallery-section {
     padding: 6% 4%;
@@ -692,5 +772,33 @@ body.modal-open {
 
     .cta-nav-btn {
         padding: 0.7rem 1.4rem;
+    }
+
+    /* Countdown: compact, no separators, fits 4 tiles on phone */
+    .countdown-section {
+        padding: 3.25rem 5%;
+    }
+
+    .countdown-timer {
+        gap: 0.5rem;
+    }
+
+    .count-sep {
+        display: none;
+    }
+
+    .count-unit {
+        min-width: 0;
+        flex: 1;
+        padding: 0.85rem 0.25rem;
+    }
+
+    .count-name {
+        font-size: 0.6rem;
+        letter-spacing: 1px;
+    }
+
+    .countdown-sublabel {
+        font-size: 0.72rem;
     }
 }
