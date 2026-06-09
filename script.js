@@ -1,0 +1,158 @@
+(function () {
+    "use strict";
+
+    /* ---------- Scroll reveal animations ---------- */
+    const revealEls = document.querySelectorAll("[data-reveal]");
+    if ("IntersectionObserver" in window && revealEls.length) {
+        const observer = new IntersectionObserver(
+            (entries, obs) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        obs.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.15 }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+    } else {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+    }
+
+    /* ---------- RSVP form ---------- */
+    const form = document.getElementById("rsvp-form");
+    if (!form) return;
+
+    const STORAGE_KEY = "ff_rsvps";
+    const fields = {
+        name: form.querySelector("#name"),
+        email: form.querySelector("#email"),
+        amount: form.querySelector("#amount"),
+    };
+
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    function setError(name, message) {
+        const input = fields[name];
+        const errorEl = form.querySelector('[data-error-for="' + name + '"]');
+        if (input) input.classList.toggle("has-error", Boolean(message));
+        if (errorEl) errorEl.textContent = message || "";
+    }
+
+    function validate() {
+        let valid = true;
+
+        const name = fields.name.value.trim();
+        if (name.length < 2) {
+            setError("name", "Please enter your full name.");
+            valid = false;
+        } else {
+            setError("name", "");
+        }
+
+        const email = fields.email.value.trim();
+        if (!emailRe.test(email)) {
+            setError("email", "Please enter a valid email address.");
+            valid = false;
+        } else {
+            setError("email", "");
+        }
+
+        const amountRaw = fields.amount.value.trim();
+        if (amountRaw !== "" && (isNaN(Number(amountRaw)) || Number(amountRaw) < 0)) {
+            setError("amount", "Enter a valid non-negative amount.");
+            valid = false;
+        } else {
+            setError("amount", "");
+        }
+
+        return valid;
+    }
+
+    // Live-clear errors as the guest types.
+    Object.keys(fields).forEach((key) => {
+        fields[key].addEventListener("input", () => setError(key, ""));
+    });
+
+    function saveRsvp(record) {
+        let all = [];
+        try {
+            all = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+            all = [];
+        }
+        all.push(record);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+    }
+
+    function generateCode() {
+        const n = Math.floor(1000 + Math.random() * 9000);
+        return "FF-" + n;
+    }
+
+    /* ---------- Confirmation modal ---------- */
+    const modal = document.getElementById("confirmation-modal");
+    const modalClose = document.getElementById("modal-close");
+    const modalDone = document.getElementById("modal-done");
+
+    function openModal(record) {
+        document.getElementById("gen-code").textContent = "CODE: " + record.code;
+        document.getElementById("gen-name").textContent = record.name;
+        const guests = record.plusOne === "1" ? "2 guests" : "1 guest";
+        document.getElementById("gen-meta").textContent =
+            "Adwa Victory Memorial Hall // 25.06.2026 // " + guests;
+
+        const note = document.getElementById("gen-note");
+        if (record.amount && Number(record.amount) > 0) {
+            note.textContent =
+                "Thank you for your generous gift of " +
+                Number(record.amount).toLocaleString() +
+                " ETB to the Union Celebration Fund.";
+        } else {
+            note.textContent = "We can't wait to celebrate with you.";
+        }
+
+        modal.hidden = false;
+        document.body.classList.add("modal-open");
+    }
+
+    function closeModal() {
+        modal.hidden = true;
+        document.body.classList.remove("modal-open");
+    }
+
+    if (modalClose) modalClose.addEventListener("click", closeModal);
+    if (modalDone) modalDone.addEventListener("click", closeModal);
+    if (modal) {
+        modal.addEventListener("click", (e) => {
+            if (e.target === modal) closeModal();
+        });
+    }
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal && !modal.hidden) closeModal();
+    });
+
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!validate()) {
+            const firstError = form.querySelector(".has-error");
+            if (firstError) firstError.focus();
+            return;
+        }
+
+        const record = {
+            name: fields.name.value.trim(),
+            email: fields.email.value.trim(),
+            plusOne: form.querySelector("#plus-one").value,
+            blessing: form.querySelector("#blessing").value.trim(),
+            amount: fields.amount.value.trim(),
+            code: generateCode(),
+            submittedAt: new Date().toISOString(),
+        };
+
+        saveRsvp(record);
+        openModal(record);
+        form.reset();
+    });
+})();

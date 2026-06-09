@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fikerab & Fenan — The Union Celebration. 25 June 2026, Adwa Victory Memorial Hall, Addis Ababa. RSVP and share your blessing.">
+    <title>Fikerab & Fenan // The Union Showcase</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">Fikerab &amp; Fenan</div>
+        <div class="event-date">25 . 06 . 2026</div>
+        <a href="#rsvp" class="cta-nav-btn">Secure Attendance Pass</a>
+    </header>
+
+    <main class="hero-container">
+        <div class="hero-text-side" data-reveal>
+            <span class="eyebrow">THE UNION CELEBRATION</span>
+            <h1>Two Paths.<br>One Eternal Journey.</h1>
+            <p class="hero-subtitle">Join us as we honor our heritage, unite our stories, and step into a new legacy of shared devotion.</p>
+
+            <div class="timeline-component">
+                <div class="timeline-item">
+                    <span class="time">14:00</span>
+                    <div class="timeline-details">
+                        <h3>The Holy Matrimony</h3>
+                        <p>Sacred vows and covenant ceremony.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">17:00</span>
+                    <div class="timeline-details">
+                        <h3>The Grand Reception</h3>
+                        <p>Dinner, toasts, and evening celebrations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-image-side" data-reveal>
+            <figure class="main-portrait">
+                <img src="assets/hero.jpg" alt="Fikerab & Fenan portrait" loading="eager">
+            </figure>
+        </div>
+    </main>
+
+    <section class="gallery-section">
+        <div class="section-title-block" data-reveal>
+            <h2>Captured Moments</h2>
+            <p>A visual chronicle of our shared timeline.</p>
+        </div>
+
+        <div class="bento-grid">
+            <figure class="bento-item tall-card" data-reveal>
+                <img src="assets/gallery-vertical.jpg" alt="Gallery moment — vertical" loading="lazy">
+            </figure>
+            <figure class="bento-item wide-card" data-reveal>
+                <img src="assets/gallery-horizontal.jpg" alt="Gallery moment — horizontal" loading="lazy">
+            </figure>
+            <figure class="bento-item square-card" data-reveal>
+                <img src="assets/gallery-square.jpg" alt="Gallery moment — square" loading="lazy">
+            </figure>
+            <figure class="bento-item landscape-card" data-reveal>
+                <img src="assets/gallery-panorama.jpg" alt="Gallery moment — panorama" loading="lazy">
+            </figure>
+        </div>
+    </section>
+
+    <section id="rsvp" class="split-interaction-section">
+
+        <div class="pass-wrapper" data-reveal>
+            <div class="digital-pass">
+                <div class="pass-header">
+                    <h3>VIP UNION ACCESS</h3>
+                    <span class="pass-code">CODE: FF-0625</span>
+                </div>
+                <div class="pass-body">
+                    <p class="pass-title">Fikerab &amp; Fenan</p>
+                    <p class="pass-details">Adwa Victory Memorial Hall // Addis Ababa</p>
+                </div>
+                <div class="pass-footer">
+                    <div class="barcode"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="forms-wrapper" data-reveal>
+            <div class="form-card">
+                <h3>Confirm Attendance</h3>
+                <form class="ui-form" id="rsvp-form" novalidate>
+                    <div class="input-group">
+                        <label for="name">Guest Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="e.g., Bahreab Feleke" required>
+                        <span class="field-error" data-error-for="name"></span>
+                    </div>
+                    <div class="input-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                        <span class="field-error" data-error-for="email"></span>
+                    </div>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="plus-one">Plus One?</label>
+                            <select id="plus-one" name="plusOne">
+                                <option value="0">No, attending solo</option>
+                                <option value="1">Yes, bringing 1 guest</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="blessing">A Blessing for the Couple</label>
+                        <textarea id="blessing" name="blessing" rows="3" placeholder="Write your warm wishes here..."></textarea>
+                    </div>
+
+                    <hr class="form-divider">
+
+                    <div class="fintech-integration">
+                        <div class="vault-header">
+                            <div class="vault-icon">⚜️</div>
+                            <div>
+                                <h4>Union Celebration Fund</h4>
+                                <p>Contribute directly via secure digital registry channel.</p>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="amount">Contribution Amount (ETB)</label>
+                            <input type="number" id="amount" name="amount" min="0" step="50" placeholder="Enter amount to gift">
+                            <span class="field-error" data-error-for="amount"></span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-form-btn">Generate Digital Invitation Pass</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Confirmation modal: the generated pass -->
+    <div class="modal-overlay" id="confirmation-modal" hidden>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+            <span class="modal-eyebrow">ATTENDANCE CONFIRMED</span>
+            <h3 id="modal-title">You're on the list!</h3>
+            <div class="generated-pass">
+                <div class="pass-header">
+                    <h3>VIP UNION ACCESS</h3>
+                    <span class="pass-code" id="gen-code">CODE: FF-0625</span>
+                </div>
+                <div class="pass-body">
+                    <p class="pass-title">Fikerab &amp; Fenan</p>
+                    <p class="pass-name" id="gen-name">Guest Name</p>
+                    <p class="pass-details" id="gen-meta">Adwa Victory Memorial Hall // 25.06.2026</p>
+                </div>
+                <div class="pass-footer">
+                    <div class="barcode"></div>
+                </div>
+            </div>
+            <p class="modal-note" id="gen-note"></p>
+            <button class="submit-form-btn" id="modal-done">Done</button>
+        </div>
+    </div>
+
+    <footer class="platform-footer">
+        <p>&copy; 2026 Fikerab &amp; Fenan. Engineered with absolute UI/UX structural integrity.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
