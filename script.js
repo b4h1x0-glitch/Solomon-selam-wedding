@@ -72,6 +72,8 @@
     if (!form) return;
 
     const STORAGE_KEY = "ss_rsvps";
+    // Web3Forms public access key — routes each RSVP to the planners' inbox.
+    const WEB3FORMS_KEY = "363ec1a6-8331-4a37-a3ed-5cf9a539999a";
     const fields = {
         name: form.querySelector("#name"),
         email: form.querySelector("#email"),
@@ -138,12 +140,42 @@
         return "SS-" + n;
     }
 
+    // Email each RSVP to the planners via Web3Forms. Returns true on success.
+    // Uses FormData (a "simple" request) so there is no CORS preflight.
+    async function emailRsvp(record) {
+        const guests = record.plusOne === "1" ? 2 : 1;
+        const fd = new FormData();
+        fd.append("access_key", WEB3FORMS_KEY);
+        fd.append("subject", "New Wedding RSVP — " + record.name);
+        fd.append("from_name", "Solomon & Selam RSVP");
+        fd.append("replyto", record.email);
+        fd.append("Guest Name", record.name);
+        fd.append("Guest Email", record.email);
+        fd.append("Attending", "Yes");
+        fd.append("Total Guests", String(guests));
+        fd.append("Plus One", record.plusOne === "1" ? "Yes (+1)" : "No");
+        fd.append("Contribution (ETB)", record.amount ? record.amount : "—");
+        fd.append("Blessing", record.blessing || "—");
+        fd.append("Pass Code", record.code);
+        fd.append("Submitted At", record.submittedAt);
+        try {
+            const res = await fetch("https://api.web3forms.com/submit", {
+                method: "POST",
+                body: fd,
+            });
+            const data = await res.json();
+            return Boolean(data && data.success);
+        } catch (err) {
+            return false;
+        }
+    }
+
     /* ---------- Confirmation modal ---------- */
     const modal = document.getElementById("confirmation-modal");
     const modalClose = document.getElementById("modal-close");
     const modalDone = document.getElementById("modal-done");
 
-    function openModal(record) {
+    function openModal(record, sent) {
         document.getElementById("gen-code").textContent = "CODE: " + record.code;
         document.getElementById("gen-name").textContent = record.name;
         const guests = record.plusOne === "1" ? "2 guests" : "1 guest";
@@ -158,6 +190,18 @@
                 " ETB to the Union Celebration Fund.";
         } else {
             note.textContent = "We can't wait to celebrate with you.";
+        }
+
+        const status = document.getElementById("gen-status");
+        if (status) {
+            if (sent) {
+                status.textContent = "Your RSVP has been sent to the couple.";
+                status.classList.remove("is-error");
+            } else {
+                status.textContent =
+                    "Pass saved. We couldn't confirm delivery — please check your connection or contact the couple.";
+                status.classList.add("is-error");
+            }
         }
 
         modal.hidden = false;
@@ -180,7 +224,9 @@
         if (e.key === "Escape" && modal && !modal.hidden) closeModal();
     });
 
-    form.addEventListener("submit", function (e) {
+    const submitBtn = form.querySelector(".submit-form-btn");
+
+    form.addEventListener("submit", async function (e) {
         e.preventDefault();
         if (!validate()) {
             const firstError = form.querySelector(".has-error");
@@ -198,8 +244,23 @@
             submittedAt: new Date().toISOString(),
         };
 
+        // Always keep a local backup copy.
         saveRsvp(record);
-        openModal(record);
+
+        const originalLabel = submitBtn ? submitBtn.textContent : "";
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Sending…";
+        }
+
+        const sent = await emailRsvp(record);
+
+        if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalLabel;
+        }
+
+        openModal(record, sent);
         form.reset();
     });
 })();

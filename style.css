@@ -638,6 +638,17 @@ body.modal-open {
     margin: 1.5rem 0;
 }
 
+.modal-status {
+    font-size: 0.78rem;
+    letter-spacing: 0.3px;
+    color: var(--accent-emerald);
+    margin: -0.5rem 0 1.25rem;
+}
+
+.modal-status.is-error {
+    color: #ff6b6b;
+}
+
 .modal-card .submit-form-btn {
     width: 100%;
 }
