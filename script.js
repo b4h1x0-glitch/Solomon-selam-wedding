@@ -24,7 +24,7 @@
     const form = document.getElementById("rsvp-form");
     if (!form) return;
 
-    const STORAGE_KEY = "ff_rsvps";
+    const STORAGE_KEY = "ss_rsvps";
     const fields = {
         name: form.querySelector("#name"),
         email: form.querySelector("#email"),
@@ -88,7 +88,7 @@
 
     function generateCode() {
         const n = Math.floor(1000 + Math.random() * 9000);
-        return "FF-" + n;
+        return "SS-" + n;
     }
 
     /* ---------- Confirmation modal ---------- */

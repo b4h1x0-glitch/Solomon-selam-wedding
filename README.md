@@ -1,4 +1,4 @@
-# Fikerab & Fenan — The Union Showcase
+# Solomon & Selam — The Union Showcase
 
 An elegant, single-page wedding showcase & RSVP site.
 
@@ -12,7 +12,7 @@ An elegant, single-page wedding showcase & RSVP site.
 - Fully responsive (desktop / tablet / mobile)
 - Working RSVP form:
   - Client-side validation (name, email, contribution amount)
-  - Saves submissions to the browser's `localStorage` (key: `ff_rsvps`)
+  - Saves submissions to the browser's `localStorage` (key: `ss_rsvps`)
   - Generates a personalized digital invitation pass on submit
 
 ## Project structure
