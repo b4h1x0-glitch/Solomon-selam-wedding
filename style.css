@@ -1,12 +1,14 @@
 /* --- DESIGN SYSTEM TOKENS & RESET --- */
 :root {
-    --bg-color: #F8F6F2;          /* Premium Soft Cream */
-    --text-primary: #1A1A1A;      /* Charcoal Near-Black */
-    --text-muted: #666666;
-    --accent-gold: #D4AF37;      /* Brushed Champagne Gold */
-    --accent-emerald: #097969;   /* Soft Royal Emerald */
-    --card-bg: #FFFFFF;
-    --border-color: #E5E1D8;
+    --bg-color: #0B0F19;          /* Deep near-black navy */
+    --bg-elevated: #10151F;       /* Slightly raised sections */
+    --text-primary: #F3EFE7;      /* Warm off-white */
+    --text-muted: #9CA0AD;
+    --accent-gold: #E5C06B;       /* Brightened champagne gold (for dark bg) */
+    --accent-emerald: #34C6A7;    /* Brightened royal emerald */
+    --card-bg: #151B27;
+    --card-bg-soft: #0F1420;      /* Input / inset surfaces */
+    --border-color: #2A3142;
     
     --font-serif: 'Playfair Display', serif;
     --font-sans: 'Inter', sans-serif;
@@ -33,7 +35,7 @@ body {
 /* --- UTILITY COMPONENTS: IMAGE FRAMES --- */
 .image-frame {
     overflow: hidden;
-    background-color: #EAE6DD;
+    background-color: #1A2030;
 }
 
 .image-frame img,
@@ -94,19 +96,19 @@ body {
 
 .cta-nav-btn {
     text-decoration: none;
-    color: var(--card-bg);
-    background-color: var(--text-primary);
+    color: #0B0F19;
+    background-color: var(--accent-gold);
     padding: 0.75rem 1.5rem;
     border-radius: 4px;
     font-size: 0.85rem;
-    font-weight: 500;
+    font-weight: 600;
     transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
 }
 
 .cta-nav-btn:hover {
     opacity: 1;
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 8px 24px rgba(229, 192, 107, 0.3);
 }
 
 .hero-container {
@@ -195,7 +197,8 @@ body {
     height: 650px;
     border-radius: 8px;
     overflow: hidden;
-    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
 }
 
 .main-portrait:hover img {
@@ -205,7 +208,7 @@ body {
 /* --- SECTION 2: ASYMMETRIC BENTO GRID --- */
 .gallery-section {
     padding: 6% 4%;
-    background-color: #F2EFE9;
+    background-color: var(--bg-elevated);
     border-top: 1px solid var(--border-color);
     border-bottom: 1px solid var(--border-color);
 }
@@ -230,7 +233,8 @@ body {
 .bento-item {
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
 .bento-item:hover img {
@@ -360,12 +364,22 @@ body {
     width: 100%;
     padding: 0.85rem 1rem;
     border: 1px solid var(--border-color);
-    background-color: #FAF9F6;
+    background-color: var(--card-bg-soft);
     border-radius: 6px;
     font-family: var(--font-sans);
     font-size: 0.95rem;
     color: var(--text-primary);
-    transition: border-color 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ui-form input::placeholder,
+.ui-form textarea::placeholder {
+    color: #5C6273;
+}
+
+.ui-form select option {
+    background-color: var(--card-bg);
+    color: var(--text-primary);
 }
 
 .ui-form input:focus,
@@ -373,6 +387,7 @@ body {
 .ui-form textarea:focus {
     outline: none;
     border-color: var(--accent-gold);
+    box-shadow: 0 0 0 3px rgba(229, 192, 107, 0.15);
 }
 
 .form-divider {
@@ -384,7 +399,7 @@ body {
 
 /* Fintech Registry / Vault Integration Block */
 .fintech-integration {
-    background-color: #FAF9F6;
+    background-color: var(--card-bg-soft);
     border: 1px solid var(--border-color);
     border-radius: 8px;
     padding: 1.5rem;
@@ -412,23 +427,22 @@ body {
 }
 
 .submit-form-btn {
-    background-color: var(--text-primary);
-    color: var(--card-bg);
+    background: linear-gradient(135deg, #E5C06B 0%, #D4AF37 100%);
+    color: #0B0F19;
     border: none;
     padding: 1rem;
     font-family: var(--font-sans);
-    font-weight: 500;
+    font-weight: 600;
     font-size: 0.95rem;
     border-radius: 6px;
     cursor: pointer;
-    transition: background-color 0.2s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
     margin-top: 0.5rem;
 }
 
 .submit-form-btn:hover {
-    background-color: #333333;
     transform: translateY(-2px);
-    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 10px 26px rgba(229, 192, 107, 0.3);
 }
 
 .submit-form-btn:active {
@@ -437,7 +451,7 @@ body {
 
 /* --- FORM VALIDATION STATES --- */
 .field-error {
-    color: #c0392b;
+    color: #ff6b6b;
     font-size: 0.75rem;
     font-weight: 500;
     min-height: 1em;
@@ -445,8 +459,8 @@ body {
 
 .ui-form input.has-error,
 .ui-form textarea.has-error {
-    border-color: #c0392b;
-    background-color: #fdf3f2;
+    border-color: #ff6b6b;
+    background-color: rgba(255, 107, 107, 0.08);
 }
 
 /* --- CONFIRMATION MODAL --- */
@@ -599,19 +613,56 @@ body.modal-open {
         padding: 1.25rem 5%;
     }
 
-    .hero-container,
-    .split-interaction-section,
+    .main-header .event-date {
+        font-size: 0.8rem;
+        letter-spacing: 2px;
+    }
+
+    .hero-container {
+        min-height: auto;
+        padding: 2.5rem 6% 3.5rem;
+        gap: 2.25rem;
+    }
+
+    .split-interaction-section {
+        padding: 3.5rem 6%;
+        gap: 2.5rem;
+    }
+
     .gallery-section {
-        padding-left: 6%;
-        padding-right: 6%;
+        padding: 3.5rem 6%;
+    }
+
+    .hero-text-side h1 {
+        font-size: clamp(2.4rem, 11vw, 3.2rem);
+        margin-bottom: 1rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+        margin-bottom: 2rem;
     }
 
     .main-portrait {
-        height: 320px;
+        height: 340px;
+    }
+
+    .section-title-block {
+        margin-bottom: 2rem;
+    }
+
+    .bento-grid {
+        gap: 1rem;
+        grid-auto-rows: 220px;
     }
 
     .form-card {
-        padding: 1.75rem;
+        padding: 1.5rem 1.25rem;
+    }
+
+    .form-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
     }
 
     .digital-pass {
@@ -623,6 +674,23 @@ body.modal-open {
     }
 
     .modal-card {
-        padding: 1.75rem;
+        padding: 1.75rem 1.25rem;
+    }
+
+    /* Larger, finger-friendly tap targets on phones */
+    .ui-form input[type="text"],
+    .ui-form input[type="number"],
+    .ui-form select,
+    .ui-form textarea {
+        padding: 0.95rem 1rem;
+        font-size: 16px; /* prevents iOS zoom-on-focus */
+    }
+
+    .submit-form-btn {
+        padding: 1.1rem;
+    }
+
+    .cta-nav-btn {
+        padding: 0.7rem 1.4rem;
     }
 }
